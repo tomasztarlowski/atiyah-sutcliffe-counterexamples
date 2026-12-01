@@ -9,9 +9,11 @@ project:
     holomorphic spinor No-Go rigidity via explicit integer witnesses, continuous homotopies,
     z-rotation and antipodal parity block Schur reductions, Schur–Weyl representation theory, and
     kernel-checked fixed-point interval arithmetic (zero sorry, zero admit, zero native_decide,
-    standard axioms {propext, Quot.sound, Classical.choice} only). Establishes: (1) Euclidean and
-    hyperbolic C3 refutations at minimal n = 5 (planar C3 failure first announced by Tan–Zhang, Oct
-    2026) alongside the exact n = 3 5-gap positivity theorem D_3^H > 1; (2) lowered planar C1/C2
+    standard axioms {propext, Quot.sound, Classical.choice} only). Establishes: (1) Euclidean
+    C3 refutations at n = 5 (minimal in the literature since Euclidean C3 holds for n = 3, 4 by
+    Atiyah 2001 and Bou Khuzam–Johnson 2014; planar C3 failure first announced by Tan–Zhang, Oct
+    2026) and hyperbolic C3 refutations at n = 5 in H^2 and H^3 (hyperbolic C3 at n = 3 and
+    n = 4 remains open), alongside the exact n = 3 5-gap positivity theorem D_3^H > 1; (2) lowered planar C1/C2
     disproofs down to n = 35 (-1 < D_35 < 0 and IVT zero D_35 = 0, alongside n = 57, 63) in R^2
     and H^2, plus non-coplanar n = 37 (-1 < D_37 < 0 in R^3, H^3); (3) strictly non-coplanar 3D
     and H^3 C1/C2 disproofs at n = 26 (D_26 = 0, D_26^H = 0, and -1 < D_26^H < 0, alongside coaxial
@@ -123,10 +125,24 @@ status:
     plus planar H^2 n = 35 and H^3 n = 37 in the library), H^3 n = 3 witness D_3^H > 1,
     non-coplanar 3D Sp(18) (2m = 36) & B_18 = SO(37) (n = 37) disproofs (plus planar Sp(20) and
     B_18 non-origin linear dependence in the library), and SU(2) x S_m No-Go rigidity at n = 26.
-    Exact minimal C1/C2 threshold in 6 <= n <= 25 remains open.
+    Known open problems and scope boundaries outside the formal Lean statements: hyperbolic C3
+    at n = 3 and n = 4 remains open (at n = 3 only the cyclic 5-gap sufficient criterion
+    D_3^H > 1 and concrete Klein triangle witness are proved); literature positivity results for
+    Euclidean C3 at n = 3, 4 (establishing minimality of n = 5) and Euclidean C1 at n <= 5 are
+    cited as background rather than formalized here; exact minimal C1/C2 thresholds in
+    6 <= n <= 25 (R^3, H^3), 6 <= n <= 34 (R^2, H^2), and m < 18 (Sp(m), B_m) remain open; and
+    companion 60--80 digit mpmath sweep observations in data/ are numerical only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+fidelity:
+  divergences: >-
+    Euclidean C3 n = 5 minimality relies on background literature proofs for n = 3, 4 rather than
+    formalization of those small-n positive cases; hyperbolic C3 at n = 3 and n = 4 remains an
+    open problem (not minimal at n = 5, with only D_3^H > 1 proved under the cyclic 5-gap
+    condition); and companion numerical tables in data/ (n = 26..34, Sp(20) direct C2, 3D sweeps)
+    supplement rather than substitute for the Lean-certified theorems.
 
 automation:
   methods:
